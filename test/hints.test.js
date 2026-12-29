@@ -1,4 +1,4 @@
-const { stringHints } = require("../src/util/hints");
+const { numberHints, stringHints } = require("../src/util/hints");
 
 /**
  * Test cases in format [0] schema, [1] hints without 'not' logic, [2] hints with 'not' logic
@@ -52,6 +52,30 @@ const testCases = [
 ];
 
 describe("hints", () => {
+  it("keeps fractional values in an open number interval", () => {
+    const bounds = { exclusiveMinimum: 0, exclusiveMaximum: 2 };
+    const schema = { type: "number", ...bounds };
+
+    expect(numberHints(schema, true)).toEqual([
+      "number",
+      "should be > 0 and < 2",
+    ]);
+    expect(numberHints(schema, false)).toEqual([
+      "number",
+      "should be <= 0 or >= 2",
+    ]);
+    expect(numberHints({ type: "integer", ...bounds }, true)).toEqual([
+      "integer",
+      "should be = 1",
+    ]);
+  });
+
+  it("keeps equality for identical inclusive number bounds", () => {
+    const schema = { type: "number", minimum: 0.5, maximum: 0.5 };
+
+    expect(numberHints(schema, true)).toEqual(["number", "should be = 0.5"]);
+  });
+
   for (const testCase of testCases) {
     it(JSON.stringify(testCase[0]), () => {
       const [input, withoutNot, withNot] = testCase;

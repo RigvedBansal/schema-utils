@@ -68,9 +68,10 @@ declare class Range {
   right(value: number, exclusive?: boolean | undefined): void;
   /**
    * @param {boolean} logic is not logic applied
+   * @param {boolean} integer whether only integer values are allowed
    * @returns {string} "smart" range string representation
    */
-  format(logic?: boolean): string;
+  format(logic?: boolean, integer?: boolean): string;
 }
 declare namespace Range {
   export { RangeValue, RangeValueCallback };

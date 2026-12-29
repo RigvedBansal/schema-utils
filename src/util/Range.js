@@ -127,9 +127,10 @@ class Range {
 
   /**
    * @param {boolean} logic is not logic applied
+   * @param {boolean} integer whether only integer values are allowed
    * @returns {string} "smart" range string representation
    */
-  format(logic = true) {
+  format(logic = true, integer = true) {
     const [start, leftExclusive] = Range.getRangeValue(this._left, logic);
     const [end, rightExclusive] = Range.getRangeValue(this._right, !logic);
 
@@ -141,7 +142,11 @@ class Range {
     const realEnd = rightExclusive ? end - 1 : end;
 
     // e.g. 5 < x < 7, 5 < x <= 6, 6 <= x <= 6
-    if (realStart === realEnd) {
+    if (
+      integer
+        ? realStart === realEnd
+        : start === end && !leftExclusive && !rightExclusive
+    ) {
       return `should be ${logic ? "" : "!"}= ${realStart}`;
     }
 

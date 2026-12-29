@@ -36,7 +36,7 @@ module.exports.numberHints = function numberHints(schema, logic) {
     range.right(schema.exclusiveMaximum, true);
   }
 
-  const rangeFormat = range.format(logic);
+  const rangeFormat = range.format(logic, schema.type === "integer");
 
   if (rangeFormat) {
     hints.push(rangeFormat);
